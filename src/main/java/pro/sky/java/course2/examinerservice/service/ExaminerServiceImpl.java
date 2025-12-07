@@ -3,6 +3,7 @@ package pro.sky.java.course2.examinerservice.service;
 import org.springframework.stereotype.Service;
 import pro.sky.java.course2.examinerservice.domain.Question;
 import pro.sky.java.course2.examinerservice.exceptions.InvalidParameterException;
+import pro.sky.java.course2.examinerservice.exceptions.ServerErrorException;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -19,7 +20,7 @@ public class ExaminerServiceImpl implements ExaminerService{
     @Override
     public Collection<Question> getQuestions(int amount) {
         if (amount > questionService.getAll().size())
-            throw new InvalidParameterException("Нет такого количества вопросов.");
+            throw new ServerErrorException("Нет такого количества вопросов.");
         if (amount < 1)
             throw new InvalidParameterException("Неверный параметр.");
         List<Question> questions = new ArrayList<>();

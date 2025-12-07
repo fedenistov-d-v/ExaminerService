@@ -3,7 +3,7 @@ package pro.sky.java.course2.examinerservice.service;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import pro.sky.java.course2.examinerservice.domain.Question;
-import pro.sky.java.course2.examinerservice.exceptions.InvalidParameterException;
+import pro.sky.java.course2.examinerservice.exceptions.NotFoundException;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -40,7 +40,7 @@ public class JavaQuestionServiceTest {
 
     @Test
     public void givenNonExistentQuestion_whenRemove_thenException() {
-        InvalidParameterException thrown = assertThrows(InvalidParameterException.class,
+        NotFoundException thrown = assertThrows(NotFoundException.class,
                 () -> service.remove(new Question("aaa", "bbb")));
         assertTrue(thrown.getMessage().contains("Вопрос не удалён"));
     }
@@ -68,31 +68,22 @@ public class JavaQuestionServiceTest {
 
         Set<Question> result1 = (Set<Question>) service.getAll();
 
-        Set<Question> result2 = new HashSet<>();
-        result2.add(question1);
-        result2.add(question2);
+        int numberQuestions = 19;
 
         Assertions.assertNotNull(result1);
-        assertEquals(result1, result2);
+        assertEquals(numberQuestions, result1.size());
+        assertTrue(result1.contains(question1));
+        assertTrue(result1.contains(question2));
     }
 
     @Test
     public void given_whenGetRandomQuestion_then() {
-        Question question1 = new Question("1-question", "1-answer");
-        Question question2 = new Question("2-question", "2-answer");
-        Question question3 = new Question("3-question", "3-answer");
-        service.add(question1);
-        service.add(question2);
-        service.add(question3);
 
-        Question question = service.getRandomQuestion();
+        Question result = service.getRandomQuestion();
 
-        Set<Question> result2 = new HashSet<>();
-        result2.add(question1);
-        result2.add(question2);
-        result2.add(question3);
+        Set<Question> result2 = (Set<Question>) service.getAll();
 
-        Assertions.assertNotNull(question);
-        Assertions.assertTrue(result2.contains(question));
+        Assertions.assertNotNull(result);
+        Assertions.assertTrue(result2.contains(result));
     }
 }

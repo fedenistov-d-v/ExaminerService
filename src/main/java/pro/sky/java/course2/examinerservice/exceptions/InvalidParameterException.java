@@ -6,9 +6,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @ResponseStatus(HttpStatus.BAD_REQUEST)
 public class InvalidParameterException extends IllegalArgumentException {
 
-    public InvalidParameterException() {
-    }
-
     public InvalidParameterException(String message) {
         super(message);
     }

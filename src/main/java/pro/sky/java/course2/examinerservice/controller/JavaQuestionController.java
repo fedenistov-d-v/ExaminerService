@@ -2,7 +2,6 @@ package pro.sky.java.course2.examinerservice.controller;
 
 import org.springframework.web.bind.annotation.*;
 import pro.sky.java.course2.examinerservice.domain.Question;
-import pro.sky.java.course2.examinerservice.service.StorageJavaQuestionsService;
 import pro.sky.java.course2.examinerservice.service.JavaQuestionService;
 import pro.sky.java.course2.examinerservice.service.QuestionService;
 
@@ -12,12 +11,9 @@ import java.util.Collection;
 @RequestMapping("/exam/java")
 public class JavaQuestionController {
     private final QuestionService service;
-    private final StorageJavaQuestionsService storageJavaQuestionsService;
 
-    public JavaQuestionController(JavaQuestionService service,
-                                  StorageJavaQuestionsService storageJavaQuestionsService) {
+    public JavaQuestionController(JavaQuestionService service) {
         this.service = service;
-        this.storageJavaQuestionsService = storageJavaQuestionsService;
     }
 
     @GetMapping("/add")
@@ -33,21 +29,5 @@ public class JavaQuestionController {
     @GetMapping()
     public Collection<Question> getQuestions() {
         return service.getAll();
-    }
-
-    @GetMapping("/example")
-    public String addExample() {
-        return "Добавлено " + storageJavaQuestionsService.addQuestionsIn(service) + " вопросов.";
-    }
-
-    @GetMapping("/java/find")
-    public String findQuestions(String question) {
-        return "findQuestions: " + question;
-    }
-
-    @PostMapping
-    public String addExampleTwo() {
-        storageJavaQuestionsService.addQuestionsIn(service);
-        return "Добавлены вопросы";
     }
 }
